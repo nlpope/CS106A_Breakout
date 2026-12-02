@@ -60,4 +60,15 @@ public class CS106A_Breakout extends GraphicsProgram
 	{
 		
 	}
+	
+	
+	private void createRow(Color color)
+	{
+		for (int i = 0; i < NBRICK_ROWS; i++){
+			for (int j = 0; j < NBRICKS_PER_ROW; j++){
+				//draw 10 bricks change the color after every
+				//2 go's
+			}
+		}
+	}
 }
