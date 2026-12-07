@@ -19,7 +19,7 @@ public class CS106A_Breakout extends GraphicsProgram
 	public static final int APPLICATION_WIDTH = 400;
 	public static final int APPLICATION_HEIGHT = 600;
 	
-	/** Diimensionsof game board (usually the same) */
+	/** Diimensions of game board (usually the same) */
 	private static final int WIDTH = APPLICATION_WIDTH;
 	private static final int HEIGHT = APPLICATION_HEIGHT;
 	
@@ -55,20 +55,54 @@ public class CS106A_Breakout extends GraphicsProgram
 	/** Number of turns */
 	private static final int NTURNS = 3;
 	
-	
-	public void run()
-	{
+	/** ENUMERATIONS */
+	public enum Colors {
 		
 	}
 	
-	
-	private void createRow(Color color)
+	/** EXECUTION */
+	public void run()
 	{
+		//10 by 10 so call the func 10 times from here changing 
+		//the color every 2 times 
+		//i neeed to make an exhaustive list of colors i can cycle 
+		//through via the for loop
+		layBricks();
+	
+	}
+	
+	
+	private void layBricks()
+	{
+		Color[] colors = {Color.RED, Color.ORANGE, Color.YELLOW, Color.GREEN, Color.BLUE};
 		for (int i = 0; i < NBRICK_ROWS; i++){
+			int ci = 0;
 			for (int j = 0; j < NBRICKS_PER_ROW; j++){
-				//draw 10 bricks change the color after every
-				//2 go's
+				GPoint rowOrigin = new GPoint(
+						
+				);
+				Color color = colors[ci];
+				//after you lay the bricks change the color at every x % 2 == 0 skip the first one
 			}
 		}
+		
+		
+		
+		//
+		GPoint rowOrigin = new GPoint(
+				BASE_ORIGIN.getX() - ((bricksInRow * BRICK_WIDTH) / 2),
+				//BASE_ORIGIN.getY() - (i * BRICK_HEIGHT) //this worked but pyr. lvls were spaced apart
+				//BASE_ORIGIN.getY() - i //this worked but pyr. was too smushed together
+				BASE_ORIGIN.getY() - BRICK_WIDTH 
+		);
+		
+		GRect newBrick = new GRect(
+				rowOrigin.getX() + (j * BRICK_WIDTH),
+				rowOrigin.getY() - (i * BRICK_HEIGHT), 
+				BRICK_WIDTH, 
+				BRICK_HEIGHT
+		);
+		
+		add(newBrick);
 	}
 }
