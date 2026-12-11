@@ -55,7 +55,6 @@ public class CS106A_Breakout extends GraphicsProgram
 	/** Number of turns */
 	private static final int NTURNS = 3;
 	
-	private final GPoint TOP_ROW_ORIGIN = new GPoint(0,0);
 	
 	/** ENUMERATIONS */
 	public enum Colors {
@@ -76,11 +75,24 @@ public class CS106A_Breakout extends GraphicsProgram
 	
 	private void layBricks()
 	{
+		for (int i = 0; i < NBRICK_ROWS; i++){
+			for (int j = 0; j < NBRICKS_PER_ROW; j++){
+				int verticalSpacing = i == 0 ? BRICK_Y_OFFSET : BRICK_SEP;
+				GRect redBrick = new GRect(j * (BRICK_WIDTH + BRICK_SEP), i * verticalSpacing, BRICK_WIDTH, BRICK_HEIGHT);
+				redBrick.setFillColor(Color.RED);
+				redBrick.setFilled(true);
+				
+				add(redBrick);
+			}
+		}
+		
+		
+		/**
 		Color[] colors = {Color.RED, Color.ORANGE, Color.YELLOW, Color.GREEN, Color.BLUE};
 		for (int i = 0; i < NBRICK_ROWS; i++){
 			//int ci = 0;
 			for (int j = 0; j < NBRICKS_PER_ROW; j++){
-				GRect brick = new GRect(0,0,BRICK_WIDTH,BRICK_HEIGHT);
+				GRect brick = new GRect(j * BRICK_HEIGHT,BRICK_Y_OFFSET,BRICK_WIDTH,BRICK_HEIGHT);
 				add(brick);
 				//Color color = colors[ci];
 				//after you lay the bricks change the color at every x % 2 == 0 skip the first one
@@ -106,5 +118,6 @@ public class CS106A_Breakout extends GraphicsProgram
 		);
 		
 		add(newBrick);
+		*/
 	}
 }
