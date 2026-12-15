@@ -75,16 +75,48 @@ public class CS106A_Breakout extends GraphicsProgram
 	
 	private void layBricks()
 	{
+		/**
+		GRect redBrick = new GRect(0, 70, BRICK_WIDTH, BRICK_HEIGHT);
+		redBrick.setFillColor(Color.RED);
+		redBrick.setFilled(true);
+		add(redBrick);
+		
+		GRect redBrick2 = new GRect(0, redBrick.getY() + BRICK_HEIGHT + BRICK_SEP, BRICK_WIDTH, BRICK_HEIGHT);
+		redBrick2.setFillColor(Color.RED);
+		redBrick2.setFilled(true);
+		add(redBrick2);
+		*/
+		//GRect previousBrick = new GRect(0,0,0,0);
+		//won't work, it'll always take from 0000 one
 		for (int i = 0; i < NBRICK_ROWS; i++){
 			for (int j = 0; j < NBRICKS_PER_ROW; j++){
-				int verticalSpacing = i == 0 ? BRICK_Y_OFFSET : BRICK_SEP;
-				GRect redBrick = new GRect(j * (BRICK_WIDTH + BRICK_SEP), i * verticalSpacing, BRICK_WIDTH, BRICK_HEIGHT);
-				redBrick.setFillColor(Color.RED);
-				redBrick.setFilled(true);
+				//if a brick is down, previousBrick = GRect that was just made : the y is the offset
+				GPoint rowOrigin = new GPoint(70,0);
+				double verticalSpacing = (i == 0) ? BRICK_Y_OFFSET : (rowOrigin.getY() + BRICK_HEIGHT + BRICK_SEP);
+				previousBrick = new GRect(j * (BRICK_WIDTH + BRICK_SEP), verticalSpacing, BRICK_WIDTH, BRICK_HEIGHT);
+				previousBrick.setFillColor(Color.RED);
+				previousBrick.setFilled(true);
 				
-				add(redBrick);
+				add(previousBrick);
 			}
 		}
+		
+		/**
+		GPoint rowOrigin = new GPoint(
+				BASE_ORIGIN.getX() - ((bricksInRow * BRICK_WIDTH) / 2),
+				//BASE_ORIGIN.getY() - (i * BRICK_HEIGHT) //this worked but pyr. lvls were spaced apart
+				//BASE_ORIGIN.getY() - i //this worked but pyr. was too smushed together
+				BASE_ORIGIN.getY() - BRICK_WIDTH 
+		);
+		
+		GRect newBrick = new GRect(
+				rowOrigin.getX() + (j * BRICK_WIDTH),
+				rowOrigin.getY() - (i * BRICK_HEIGHT), 
+				BRICK_WIDTH, 
+				BRICK_HEIGHT
+		);
+		*/
+		
 		
 		
 		/**
@@ -98,7 +130,6 @@ public class CS106A_Breakout extends GraphicsProgram
 				//after you lay the bricks change the color at every x % 2 == 0 skip the first one
 			}
 		}
-		
 		
 		
 		//
