@@ -76,80 +76,44 @@ public class CS106A_Breakout extends GraphicsProgram
 	
 	private void layBricks()
 	{
-		/**
-		GRect redBrick = new GRect(0, 70, BRICK_WIDTH, BRICK_HEIGHT);
-		redBrick.setFillColor(Color.RED);
-		redBrick.setFilled(true);
-		add(redBrick);
-		
-		GRect redBrick2 = new GRect(0, redBrick.getY() + BRICK_HEIGHT + BRICK_SEP, BRICK_WIDTH, BRICK_HEIGHT);
-		redBrick2.setFillColor(Color.RED);
-		redBrick2.setFilled(true);
-		add(redBrick2);
-		*/
-		//GRect previousBrick = new GRect(0,0,0,0);
-		//won't work, it'll always take from 0000 one
+		Color[] colors = {Color.RED, Color.ORANGE, Color.YELLOW, Color.GREEN, Color.BLUE};
 		for (int i = 0; i < NBRICK_ROWS; i++){
 			double y = (i == 0) ? BRICK_Y_OFFSET : (pt.getY() + BRICK_HEIGHT + BRICK_SEP);
 			for (int j = 0; j < NBRICKS_PER_ROW; j++){
 				double x = j * (BRICK_WIDTH + BRICK_SEP);
+				Color brickColor = setBrickColorAtY(i);
 				pt.setLocation(x,y);
+				
 				GRect newBrick = new GRect(pt.getX(), pt.getY(), BRICK_WIDTH, BRICK_HEIGHT);
-				newBrick.setFillColor(Color.RED);
+				newBrick.setFillColor(brickColor);
 				newBrick.setFilled(true);
 				
 				add(newBrick);
 			}
 		}
-		
-		/**
-		GPoint rowOrigin = new GPoint(
-				BASE_ORIGIN.getX() - ((bricksInRow * BRICK_WIDTH) / 2),
-				//BASE_ORIGIN.getY() - (i * BRICK_HEIGHT) //this worked but pyr. lvls were spaced apart
-				//BASE_ORIGIN.getY() - i //this worked but pyr. was too smushed together
-				BASE_ORIGIN.getY() - BRICK_WIDTH 
-		);
-		
-		GRect newBrick = new GRect(
-				rowOrigin.getX() + (j * BRICK_WIDTH),
-				rowOrigin.getY() - (i * BRICK_HEIGHT), 
-				BRICK_WIDTH, 
-				BRICK_HEIGHT
-		);
-		*/
-		
-		
-		
-		/**
-		Color[] colors = {Color.RED, Color.ORANGE, Color.YELLOW, Color.GREEN, Color.BLUE};
-		for (int i = 0; i < NBRICK_ROWS; i++){
-			//int ci = 0;
-			for (int j = 0; j < NBRICKS_PER_ROW; j++){
-				GRect brick = new GRect(j * BRICK_HEIGHT,BRICK_Y_OFFSET,BRICK_WIDTH,BRICK_HEIGHT);
-				add(brick);
-				//Color color = colors[ci];
-				//after you lay the bricks change the color at every x % 2 == 0 skip the first one
-			}
+	}
+	
+	
+	private Color setBrickColorAtY(int i)
+	{
+		switch (i) {
+		case 0: case 1:
+			return Color.red;
+			
+		case 2: case 3:
+			return Color.orange;
+			
+		case 4: case 5:
+			return Color.yellow;
+			
+		case 6: case 7:
+			return Color.green;
+			
+		case 8: case 9:
+			return Color.cyan;
+			
+		default:
+			return Color.black;
 		}
-		
-		
-		//
-		BASE_ORIGIN = new GPoint((getWidth() / 2), getHeight() - BRICK_HEIGHT);
-		GPoint rowOrigin = new GPoint(
-				BASE_ORIGIN.getX() - ((bricksInRow * BRICK_WIDTH) / 2),
-				//BASE_ORIGIN.getY() - (i * BRICK_HEIGHT) //this worked but pyr. lvls were spaced apart
-				//BASE_ORIGIN.getY() - i //this worked but pyr. was too smushed together
-				BASE_ORIGIN.getY() - BRICK_WIDTH 
-		);
-		
-		GRect newBrick = new GRect(
-				rowOrigin.getX() + (j * BRICK_WIDTH),
-				rowOrigin.getY() - (i * BRICK_HEIGHT), 
-				BRICK_WIDTH, 
-				BRICK_HEIGHT
-		);
-		
-		add(newBrick);
-		*/
 	}
 }
