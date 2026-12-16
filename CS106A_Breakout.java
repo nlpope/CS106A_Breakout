@@ -55,6 +55,7 @@ public class CS106A_Breakout extends GraphicsProgram
 	/** Number of turns */
 	private static final int NTURNS = 3;
 	
+	GPoint pt = new GPoint(0,0);
 	
 	/** ENUMERATIONS */
 	public enum Colors {
@@ -89,15 +90,15 @@ public class CS106A_Breakout extends GraphicsProgram
 		//GRect previousBrick = new GRect(0,0,0,0);
 		//won't work, it'll always take from 0000 one
 		for (int i = 0; i < NBRICK_ROWS; i++){
+			double y = (i == 0) ? BRICK_Y_OFFSET : (pt.getY() + BRICK_HEIGHT + BRICK_SEP);
 			for (int j = 0; j < NBRICKS_PER_ROW; j++){
-				//if a brick is down, previousBrick = GRect that was just made : the y is the offset
-				GPoint rowOrigin = new GPoint(70,0);
-				double verticalSpacing = (i == 0) ? BRICK_Y_OFFSET : (rowOrigin.getY() + BRICK_HEIGHT + BRICK_SEP);
-				previousBrick = new GRect(j * (BRICK_WIDTH + BRICK_SEP), verticalSpacing, BRICK_WIDTH, BRICK_HEIGHT);
-				previousBrick.setFillColor(Color.RED);
-				previousBrick.setFilled(true);
+				double x = j * (BRICK_WIDTH + BRICK_SEP);
+				pt.setLocation(x,y);
+				GRect newBrick = new GRect(pt.getX(), pt.getY(), BRICK_WIDTH, BRICK_HEIGHT);
+				newBrick.setFillColor(Color.RED);
+				newBrick.setFilled(true);
 				
-				add(previousBrick);
+				add(newBrick);
 			}
 		}
 		
